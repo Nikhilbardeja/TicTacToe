@@ -6,7 +6,7 @@ class BoxWidgetProvider with ChangeNotifier {
   List<int> icon = [for (int i = 0; i < 9; i++) i - i];
   int player = 1;
 
-  int assign({required int index}) {
+  Future<int> assign({required int index}) async {
     if (icon[index] == 0) {
       icon[index] = player;
       int winner = checkWinner(player);
@@ -17,6 +17,7 @@ class BoxWidgetProvider with ChangeNotifier {
           : 0;
 
       notifyListeners();
+      await Future.delayed(Duration(seconds: 1));
       return winner;
     }
     return 0;
@@ -34,7 +35,10 @@ class BoxWidgetProvider with ChangeNotifier {
       int c = line[2];
 
       if (icon[a] != 0 && icon[a] == icon[b] && icon[a] == icon[c]) {
-        reset();
+        icon = [for (int i = 0; i < 9; i++) i - i];
+        icon[a] = player;
+        icon[b] = player;
+        icon[c] = player;
         return player; // return player number integer
       }
     }

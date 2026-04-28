@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tic_tac_toe/providers/box_widget_provider.dart';
 import 'package:tic_tac_toe/providers/game_screen_provider.dart';
-import 'package:tic_tac_toe/screens/game_screen.dart';
 
 class BoxWidget extends StatelessWidget {
   final int index;
@@ -12,8 +11,11 @@ class BoxWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<BoxWidgetProvider>(
       builder: (context, provider, child) => GestureDetector(
-        onTap: () {
-          int status = context.read<BoxWidgetProvider>().assign(index: index);
+        onTap: () async {
+          int status = await context.read<BoxWidgetProvider>().assign(
+            index: index,
+          );
+          if (!context.mounted) return;
 
           if (status == 1 || status == 2) {
             showDialog(
